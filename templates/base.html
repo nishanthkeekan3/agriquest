@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AgriQuest - AI Crop Advisor{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+      /* --- Root Variables: Refined Color Palette --- */
+      :root {
+        --primary-green: #29571D;
+        --secondary-green: #4C7C5F;
+        --accent-green: #7BBF44;
+        --light-green: #F5F9F1;
+        --earth-brown: #8B4513;
+        --sky-blue: #87CEEB;
+        --text-dark: #333;
+        --text-light: #f8f9fa;
+      }
+
+      /* --- Global Body Styles --- */
+      body {
+        background: var(--light-green);
+        min-height: 100vh;
+        font-family: 'Poppins', sans-serif;
+        color: var(--text-dark);
+        font-weight: 400;
+        line-height: 1.6;
+        /* Default background animation for pages that don't override it */
+        transition: background-color 0.5s ease;
+      }
+      
+      /* Ensure text visibility across all elements */
+      h1, h2, h3, h4, h5, h6 {
+        color: var(--text-dark);
+        font-weight: 600;
+        line-height: 1.3;
+      }
+      
+      p, span, div, a {
+        color: inherit;
+      }
+      
+      .text-white {
+        color: #ffffff !important;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+      }
+      
+      .text-white-50 {
+        color: rgba(255, 255, 255, 0.8) !important;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+      }
+
+      /* Dynamic background for admin pages */
+      .page-loaded body {
+        background-size: 400% 400%;
+        animation: gradientAnimation 15s ease infinite;
+      }
+
+      @keyframes gradientAnimation {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+      
+      /* --- Navigation Bar --- */
+      .navbar {
+        background: var(--primary-green) !important;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        padding: 1rem 0;
+      }
+      .navbar-brand {
+        color: var(--text-light) !important;
+        font-weight: 700;
+        font-size: 1.8rem;
+        transition: color 0.3s ease;
+      }
+      .navbar-brand:hover {
+        color: var(--accent-green) !important;
+      }
+      .nav-link-btn {
+        padding: 0.5rem 1rem;
+        border-radius: 50px;
+        font-weight: 600;
+      }
+
+      /* --- Buttons --- */
+      .btn-primary {
+        background-color: var(--accent-green);
+        border-color: var(--accent-green);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        padding: 0.6rem 1.5rem;
+      }
+      .btn-primary:hover {
+        background-color: var(--primary-green);
+        border-color: var(--primary-green);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+      
+      /* --- Utility Classes & Animations --- */
+      .container {
+        padding-top: 2rem;
+      }
+
+      .alert {
+        border-left: 5px solid;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      }
+      .alert-success { border-color: var(--accent-green); }
+      .alert-warning { border-color: #ffc107; }
+      .alert-danger { border-color: #dc3545; }
+      
+      /* --- Hero Section Styles --- */
+      .hero-section {
+        background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+        color: white;
+        padding: 8rem 0;
+        border-radius: 0 0 30px 30px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+      }
+      .hero-section .overlay {
+        background: url('https://images.unsplash.com/photo-1542838686-37a505f57371?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNTc5fDB8MXxzZWFyY2h8MTd8fGdyZWVuJTIwZmFybXxlbnwwfHx8fDE2NTYyMTE3NTI&ixlib=rb-1.2.1&q=80&w=1080') center center / cover no-repeat;
+        filter: blur(5px);
+        opacity: 0.2;
+      }
+
+      /* --- Card Styles --- */
+      .card {
+        border: none;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        border-radius: 20px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .card-feature {
+        border-radius: 20px;
+        background: #fff;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .card-feature:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      }
+      .stats-card {
+        border-left: 5px solid var(--accent-green);
+        border-radius: 15px;
+        transition: box-shadow 0.3s ease;
+        background-color: #f8f9fa;
+      }
+      .stats-card:hover {
+        box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      }
+
+      /* Form Card Styling */
+      .card-form-bg {
+        background: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      }
+      .card-title {
+        font-weight: 600;
+      }
+      
+      /* Form Controls */
+      .form-control, .form-select {
+        border-radius: 8px;
+        border: 2px solid #e9ecef;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      }
+      .form-control:focus, .form-select:focus {
+        border-color: var(--accent-green);
+        box-shadow: 0 0 0 0.2rem rgba(107, 142, 35, 0.25);
+      }
+      .form-control-lg {
+        border-radius: 10px;
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+      }
+      .form-control-lg:focus {
+        border-color: var(--accent-green);
+        box-shadow: 0 0 0 0.2rem rgba(123, 191, 68, 0.25);
+      }
+
+      /* Login/Signup Link */
+      .fw-bold.text-primary-green {
+        color: var(--primary-green) !important;
+        transition: color 0.3s ease;
+      }
+      .fw-bold.text-primary-green:hover {
+        color: var(--secondary-green) !important;
+      }
+
+      /* Utility Class */
+      .text-muted {
+        font-size: 0.95rem;
+      }
+
+      /* Dashboard Styles */
+      .card-header {
+        background-color: var(--light-green);
+        border-bottom: 1px solid rgba(0,0,0,.05);
+        font-weight: 600;
+      }
+      .card-admin-panel .card-header {
+        background-color: var(--primary-green) !important;
+        color: var(--text-light);
+      }
+      .icon-circle {
+        width: 60px;
+        height: 60px;
+        background-color: var(--light-green);
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .icon-circle .feature-icon {
+        font-size: 2rem;
+        color: var(--accent-green);
+      }
+      .list-group-item {
+        background-color: transparent !important;
+        border: none;
+        padding-left: 0;
+      }
+      .badge.bg-success {
+        background-color: var(--accent-green) !important;
+      }
+
+      /* Admin Panel Enhancements */
+      .card-admin-panel {
+        border-radius: 15px;
+        background-color: var(--primary-green);
+        color: var(--text-light);
+      }
+      .card-admin-panel .card-header {
+        background-color: rgba(255, 255, 255, 0.1);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      .card-admin-panel .table-dark {
+        --bs-table-bg: rgba(255, 255, 255, 0.1) !important;
+        --bs-table-color: var(--text-light);
+      }
+      .card-admin-panel .table-striped>tbody>tr:nth-of-type(odd)>* {
+        background-color: rgba(255, 255, 255, 0.05);
+      }
+      
+      /* New Badges */
+      .badge.bg-danger-subtle {
+        background-color: #f8d7da !important;
+        color: #dc3545 !important;
+      }
+      .badge.bg-secondary-subtle {
+        background-color: #e2e3e5 !important;
+        color: #6c757d !important;
+      }
+      .badge.bg-info {
+        background-color: var(--sky-blue) !important;
+        color: var(--primary-green) !important;
+        font-weight: 600;
+      }
+      .bg-success-light {
+        background-color: #d4edda !important;
+      }
+      .bg-warning-light {
+        background-color: #fff3cd !important;
+      }
+      .bg-secondary-light {
+        background-color: #e2e3e5 !important;
+      }
+      .bg-accent-green {
+        background-color: var(--accent-green) !important;
+        color: var(--text-dark) !important;
+        font-weight: 600;
+      }
+      .text-success.fw-bold {
+        color: var(--accent-green) !important;
+      }
+      .text-success-dark {
+        color: #155724 !important;
+      }
+      .text-warning-dark {
+        color: #856404 !important;
+      }
+      .text-secondary-dark {
+        color: #383d41 !important;
+      }
+
+      /* Admin Panel Specific Styling - added from user's provided code */
+      .threed-text {
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: #fff;
+        text-shadow:
+            1px 1px 0px #000,
+            2px 2px 0px #000,
+            3px 3px 0px #000,
+            4px 4px 0px #000,
+            5px 5px 0px #000;
+        letter-spacing: 2px;
+        animation: textPopIn 1s ease-in-out forwards;
+        opacity: 0;
+      }
+      .card-admin-panel {
+          background: rgba(255, 255, 255, 0.15);
+          border-radius: 16px;
+          box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+          backdrop-filter: blur(10px);
+          -webkit-backdrop-filter: blur(10px);
+          border: 1px solid rgba(255, 255, 255, 0.3);
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
+          animation: cardFadeIn 1s ease-out forwards;
+          opacity: 0;
+      }
+      .card-admin-panel:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 8px 40px rgba(0, 0, 0, 0.2);
+      }
+      .card-admin-panel .card-header {
+        background: rgba(255, 255, 255, 0.2) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        color: #fff;
+      }
+      .table { color: #fff; }
+      .table-dark { background: rgba(0, 0, 0, 0.3) !important; color: #fff; }
+      .table-striped tbody tr:nth-of-type(odd) { background-color: rgba(255, 255, 255, 0.05); }
+      .table-hover tbody tr:hover {
+          background-color: rgba(255, 255, 255, 0.1);
+          transform: scale(1.01);
+          transition: all 0.2s ease;
+      }
+      .form-control, .form-select {
+        background: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        color: #fff;
+        transition: all 0.3s ease;
+      }
+      .form-control:focus, .form-select:focus {
+        background: rgba(255, 255, 255, 0.3);
+        border-color: #fff;
+        box-shadow: 0 0 0 0.25rem rgba(255, 255, 255, 0.25);
+      }
+      .form-control::placeholder { color: rgba(255, 255, 255, 0.7); }
+
+      /* --- Animations --- */
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.03); }
+        100% { transform: scale(1); }
+      }
+      @keyframes textPopIn {
+        0% { transform: scale(0.5); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+      }
+      @keyframes cardFadeIn {
+        0% { transform: translateY(20px); opacity: 0; }
+        100% { transform: translateY(0); opacity: 1; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+      <div class="container">
+        <a class="navbar-brand" href="{{ url_for('home') }}">
+          <i class="fas fa-seedling me-2"></i>AgriQuest
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav align-items-lg-center">
+            {% if current_user.is_authenticated %}
+              <li class="nav-item d-none d-lg-block">
+                <span class="navbar-text me-3 text-white">
+                  <i class="fas fa-user me-1"></i>{{ current_user.username }}
+                </span>
+              </li>
+              {% if current_user.is_admin %}
+                <li class="nav-item me-2">
+                  <a class="btn btn-sm btn-outline-light nav-link-btn" href="{{ url_for('admin_login.users') }}">
+                    <i class="fas fa-cog me-1"></i>Admin Panel
+                  </a>
+                </li>
+              {% endif %}
+              <li class="nav-item">
+                <a class="btn btn-sm btn-outline-light nav-link-btn" href="{{ url_for('auth.logout') }}">
+                  <i class="fas fa-sign-out-alt me-1"></i>Logout
+                </a>
+              </li>
+            {% else %}
+              <li class="nav-item me-2">
+                <a class="btn btn-sm btn-light nav-link-btn" href="{{ url_for('auth.login') }}">
+                  <i class="fas fa-sign-in-alt me-1"></i>Login
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="btn btn-sm btn-outline-light nav-link-btn" href="{{ url_for('auth.signup') }}">
+                  <i class="fas fa-user-plus me-1"></i>Sign up
+                </a>
+              </li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, m in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show mt-4" role="alert">
+              {{ m }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

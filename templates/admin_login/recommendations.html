@@ -1,0 +1,279 @@
+{% extends "base.html" %}
+{% block title %}Admin - Recommendations{% endblock %}
+{% block content %}
+
+<style>
+    /* Aesthetic, animated background */
+    body {
+        background: linear-gradient(-45deg, #2ecc71, #1abc9c, #3498db, #9b59b6);
+        background-size: 400% 400%;
+        animation: gradientAnimation 15s ease infinite;
+    }
+
+    @keyframes gradientAnimation {
+        0% {
+            background-position: 0% 50%;
+        }
+        50% {
+            background-position: 100% 50%;
+        }
+        100% {
+            background-position: 0% 50%;
+        }
+    }
+
+    /* 3D Text Effect */
+    .threed-text {
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: #000; /* Changed from #fff to #000 */
+        text-shadow:
+            1px 1px 0px rgb(255, 254, 254), /* Changed from #000 to #fff */
+            2px 2px 0px rgb(255, 254, 254), /* Changed from #000 to #fff */
+            3px 3px 0px rgb(255, 254, 254), /* Changed from #000 to #fff */
+            4px 4px 0px rgb(255, 254, 254), /* Changed from #000 to #fff */
+            5px 5px 0px rgb(255, 254, 254); /* Changed from #000 to #fff */
+        letter-spacing: 2px;
+        animation: textPopIn 1s ease-in-out forwards;
+        opacity: 0;
+    }
+
+    @keyframes textPopIn {
+        0% {
+            transform: scale(0.5);
+            opacity: 0;
+        }
+        100% {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+
+    /* Card styling with Glassmorphism effect */
+    .card-admin-panel {
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 16px;
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        animation: cardFadeIn 1s ease-out forwards;
+        opacity: 0;
+    }
+
+    @keyframes cardFadeIn {
+        0% {
+            transform: translateY(20px);
+            opacity: 0;
+        }
+        100% {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    .card-admin-panel:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 40px rgba(0, 0, 0, 0.2);
+    }
+    
+    .card-header {
+        background: rgba(255, 255, 255, 0.2) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        color: black;
+    }
+    
+    /* Table styling */
+    .table {
+        color: black;
+    }
+
+    .table-dark {
+        background: rgba(0, 0, 0, 0.3) !important;
+        color: black;
+    }
+    
+    .table-striped tbody tr:nth-of-type(odd) {
+        background-color: rgba(255, 255, 255, 0.05);
+        color: black;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        transform: scale(1.01);
+        transition: all 0.2s ease;
+    }
+
+    .badge {
+        font-size: 0.8rem;
+        padding: 0.5em 0.8em;
+    }
+
+    .badge.bg-accent-green {
+        background-color: #d1e7dd !important;
+    }
+    .badge.bg-success-light {
+        background-color: #d4edda !important;
+        color: #155724 !important;
+    }
+    .badge.bg-warning-light {
+        background-color: #fff3cd !important;
+        color: #856404 !important;
+    }
+    .badge.bg-secondary-light {
+        background-color: #e2e3e5 !important;
+        color: #6c757d !important;
+    }
+
+    .text-success {
+        color: #1abc9c !important;
+    }
+    
+    /* Animated search input */
+    .form-control {
+        background: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        color: #000; /* Changed from #fff to #000 */
+        transition: all 0.3s ease;
+    }
+    
+    .form-control:focus {
+        background: rgba(255, 255, 255, 0.3);
+        border-color: #000; /* Changed from #fff to #000 */
+        box-shadow: 0 0 0 0.25rem rgba(0, 0, 0, 0.25); /* Changed from #fff to #000 */
+    }
+    
+    .form-control::placeholder {
+        color: rgba(0, 0, 0, 0.7); /* Changed from #fff to #000 */
+    }
+
+    /* Animated buttons */
+    .btn-outline-light {
+        color: #000; /* Changed from #fff to #000 */
+        border-color: #000; /* Changed from #fff to #000 */
+        transition: all 0.3s ease;
+    }
+    
+    .btn-outline-light:hover {
+        background:#000; /* Changed from #fff to #000 */
+        color: #0d6efd;
+    }
+
+    /* Specific text colors */
+    .text-black-50 {
+        color: rgba(0, 0, 0, 0.5) !important; /* Adjusted for black */
+    }
+
+    .text-black {
+        color: #000 !important; /* Changed from #fff to #000 */
+    }
+</style>
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="display-5 fw-bold threed-text">
+            <i class="fas fa-seedling me-2"></i>AI Recommendations
+        </h2>
+        <p class="lead text-white-50 mt-2 animate__animated animate__fadeInUp">Manage all AI-generated crop and market recommendations.</p>
+    </div>
+</div>
+
+---
+
+<div class="card card-admin-panel shadow-lg mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0 fw-bold">
+            <i class="fas fa-list me-2"></i>Latest Recommendations
+            <span class="badge bg-light text-primary-green ms-2 animate__animated animate__pulse animate__infinite">{{ recs|length }}</span>
+        </h5>
+        <form class="d-flex" role="search" id="searchForm">
+            <input class="form-control me-2" type="search" id="searchInput" placeholder="Search crops..." aria-label="Search">
+            <button class="btn btn-outline-light" type="submit"><i class="fas fa-search"></i></button>
+        </form>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Farm</th>
+                        <th scope="col">Crop</th>
+                        <th scope="col">Market Demand</th>
+                        <th scope="col">Profit Estimate</th>
+                        <th scope="col">Created</th>
+                    </tr>
+                </thead>
+                <tbody id="recTableBody">
+                    {% for r in recs %}
+                    <tr class="rec-row" data-id="{{ r.id }}" data-crop="{{ r.crop_name }}" data-user="{{ r.farm.owner.username }}">
+                        <td class="align-middle text-white-75">{{ r.id }}</td>
+                        <td class="align-middle">
+                            <i class="fas fa-map-marked-alt me-1 text-white-75"></i><strong class="text-white">Farm #{{ r.farm_id }}</strong>
+                            <br><small class="text-white-50">{{ r.farm.owner.username }}</small>
+                        </td>
+                        <td class="align-middle">
+                            <span class="badge rounded-pill bg-accent-green p-2 text-dark">{{ r.crop_name }}</span>
+                        </td>
+                        <td class="align-middle">
+                            {% set market_demand = r.market_demand_score or 0 %}
+                            <span class="badge rounded-pill p-2 
+                                {% if market_demand > 0.7 %}
+                                    bg-success-light text-success-dark
+                                {% elif market_demand > 0.4 %}
+                                    bg-warning-light text-warning-dark
+                                {% else %}
+                                    bg-secondary-light text-secondary-dark
+                                {% endif %}">
+                                <i class="fas fa-chart-bar me-1"></i>{{ '%.0f'|format(market_demand * 100) }}%
+                            </span>
+                        </td>
+                        <td class="align-middle">
+                            <span class="text-success fw-bold">
+                                <i class="fas fa-rupee-sign me-1"></i>{{ '%.0f'|format(r.profitability_estimate or 0) }}
+                            </span>
+                        </td>
+                        <td class="align-middle text-white-50">
+                            <small>{{ r.created_at.strftime('%b %d, %Y') }}</small>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center text-white-50 py-4">No recommendations have been generated yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add a class to body after a short delay to trigger fade-in animation
+        setTimeout(() => {
+            document.body.classList.add('page-loaded');
+        }, 100);
+
+        const searchInput = document.getElementById('searchInput');
+        const recRows = document.querySelectorAll('.rec-row');
+
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            recRows.forEach(row => {
+                const cropName = row.getAttribute('data-crop').toLowerCase();
+                const userName = row.getAttribute('data-user').toLowerCase();
+                
+                if (cropName.includes(searchTerm) || userName.includes(searchTerm)) {
+                    row.style.display = '';
+                    row.classList.add('animate__animated', 'animate__fadeIn');
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+    });
+</script>
+
+{% endblock %}
